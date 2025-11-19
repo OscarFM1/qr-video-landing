@@ -17,11 +17,7 @@
       <header class="card-header">
         <!-- Fila de marca con logo -->
         <div class="brand-row">
-          <img
-            src="./logo.png"
-            alt="Logo Multi Impresos"
-            class="brand-logo"
-          />
+          <img src="./logo.png" alt="Logo Multi Impresos" class="brand-logo" />
           <div class="brand-text">
             <h2>Multi Impresos SAS</h2>
             <p class="brand-slogan">Siempre habrá una primera impresión.</p>
@@ -30,9 +26,7 @@
 
         <span class="badge">Contenido exclusivo</span>
         <h1>Disfruta el video</h1>
-        <p>
-          Escaneaste el código correcto. Relájate, sube el volumen y presiona reproducir.
-        </p>
+        <p>Escaneaste el código correcto. Relájate, sube el volumen y presiona reproducir.</p>
       </header>
 
       <div class="video-wrapper">
@@ -44,30 +38,81 @@
       </div>
 
       <footer class="card-footer">
+        <!-- Botón principal -->
         <button class="primary-button" onclick="scrollToVideo()">Reproducir ahora</button>
+
+        <!-- FORMULARIO DE CONTACTO DEBAJO DEL BOTÓN -->
+        <section class="contact-section" id="contact">
+          <h2>Contacta con nosotros</h2>
+          <p class="contact-description">
+            Déjanos tus datos y te contactaremos en menos de 24 horas.
+          </p>
+
+          <form class="contact-form" onsubmit="handleContactSubmit(event)">
+            <div class="form-row">
+              <label for="contact-name">Nombre completo</label>
+              <input id="contact-name" name="name" type="text" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-row">
+              <label for="contact-company">Empresa</label>
+              <input id="contact-company" name="company" type="text" placeholder="Nombre de la empresa" required />
+            </div>
+            <div class="form-row">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" placeholder="tucorreo@empresa.com" required />
+            </div>
+            <div class="form-row">
+              <label for="contact-phone">Celular</label>
+              <input id="contact-phone" name="phone" type="tel" placeholder="+57 300 000 0000" required />
+            </div>
+            <button type="submit" class="secondary-button">Enviar solicitud por correo</button>
+          </form>
+        </section>
+
         <p class="brand-footer">Multi Impresos SAS · Siempre habrá una primera impresión.</p>
       </footer>
     </section>
   </main>
 
   <script>
-  function scrollToVideo() {
-    const videoWrapper = document.querySelector('.video-wrapper');
-    const video = document.querySelector('.video-wrapper video');
-
-    if (videoWrapper) {
-      videoWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    function scrollToVideo() {
+      const videoWrapper = document.querySelector('.video-wrapper');
+      const video = document.querySelector('.video-wrapper video');
+      if (videoWrapper) {
+        videoWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (video) {
+        video.play().catch(() => {
+          console.log('Autoplay bloqueado; el usuario debe reproducir manualmente.');
+        });
+      }
     }
 
-    if (video) {
-      // Algunos navegadores pueden bloquear el autoplay, por eso usamos catch
-      video.play().catch(() => {
-        // Si falla, al menos quedó visible y el usuario puede darle play manual
-        console.log('El navegador bloqueó la reproducción automática, el usuario deberá darle play.');
-      });
-    }
-  }
-</script>
+    function handleContactSubmit(event) {
+      event.preventDefault();
 
+      const name = document.getElementById('contact-name').value.trim();
+      const company = document.getElementById('contact-company').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const phone = document.getElementById('contact-phone').value.trim();
+
+      if (!name || !company || !email || !phone) {
+        alert('Por favor completa todos los campos.');
+        return;
+      }
+
+      const subject = encodeURIComponent('Solicitud de cotización - BAVARIA');
+      const body = encodeURIComponent(
+        `Datos de contacto:\n` +
+        `Nombre: ${name}\n` +
+        `Empresa: ${company}\n` +
+        `Email: ${email}\n` +
+        `Celular: ${phone}\n\n` +
+        `Mensaje adicional:\n`
+      );
+
+      window.location.href = `mailto:solicitudcotizaciones@multi-impresos.com?subject=${subject}&body=${body}`;
+    }
+  </script>
 </body>
 </html>
