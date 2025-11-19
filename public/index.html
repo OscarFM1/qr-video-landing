@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Video Exclusivo | Multi Impresos SAS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <!-- CSS en la misma carpeta public -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="background-gradient"></div>
+
+  <main class="page-container">
+    <section class="card">
+      <header class="card-header">
+        <!-- Fila de marca con logo -->
+        <div class="brand-row">
+          <img
+            src="./logo.png"
+            alt="Logo Multi Impresos"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <h2>Multi Impresos SAS</h2>
+            <p class="brand-slogan">Siempre habrá una primera impresión.</p>
+          </div>
+        </div>
+
+        <span class="badge">Contenido exclusivo</span>
+        <h1>Disfruta el video</h1>
+        <p>
+          Escaneaste el código correcto. Relájate, sube el volumen y presiona reproducir.
+        </p>
+      </header>
+
+      <div class="video-wrapper">
+        <!-- Video local: Video_ANDIGRAF.mp4 -->
+        <video controls poster="./img_00_carousel.jpg">
+          <source src="./Video_ANDIGRAF.mp4" type="video/mp4" />
+          Tu navegador no soporta reproducción de video.
+        </video>
+      </div>
+
+      <footer class="card-footer">
+        <button class="primary-button" onclick="scrollToVideo()">Reproducir ahora</button>
+        <p class="brand-footer">Multi Impresos SAS · Siempre habrá una primera impresión.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+  function scrollToVideo() {
+    const videoWrapper = document.querySelector('.video-wrapper');
+    const video = document.querySelector('.video-wrapper video');
+
+    if (videoWrapper) {
+      videoWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    if (video) {
+      // Algunos navegadores pueden bloquear el autoplay, por eso usamos catch
+      video.play().catch(() => {
+        // Si falla, al menos quedó visible y el usuario puede darle play manual
+        console.log('El navegador bloqueó la reproducción automática, el usuario deberá darle play.');
+      });
+    }
+  }
+</script>
+
+</body>
+</html>
